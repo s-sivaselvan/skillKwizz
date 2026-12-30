@@ -1,7 +1,20 @@
+"use client";
+
+import { useRef, useState } from "react";
 import Image from "next/image";
 import { Play } from "lucide-react";
 
 export default function AboutPage() {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [videoError, setVideoError] = useState(false);
+
+  const handlePlayClick = () => {
+    if (videoRef.current) {
+      videoRef.current.play();
+      setIsPlaying(true);
+    }
+  };
   return (
     <>
       {/* Hero Section */}
@@ -116,22 +129,22 @@ export default function AboutPage() {
       </section>
 
       {/* About Section */}
-      <section className="w-full bg-white py-12">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="flex flex-col md:flex-row gap-8 items-center">
+      <section className="w-full bg-white py-8 md:py-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <div className="flex flex-col md:flex-row gap-6 md:gap-8 items-center">
             <div className="w-full md:w-1/2">
-              <h2 className="text-3xl md:text-4xl font-bold text-[#00418d] mb-6">
+              <h2 className="text-3xl md:text-4xl font-bold text-[#00418d] mb-4">
                 Who We Are ?
               </h2>
-              <p className="text-[#272727] mb-6">
+              <p className="text-[#272727] mb-4 leading-relaxed">
                 We are your partner in skill assessment. Our expertise lies in
                 assessing skill levels in people and quantifying them...
               </p>
-              <p className="text-sm text-[#272727] mb-4">
+              <p className="text-sm text-[#272727] mb-3 leading-relaxed">
                 "SkillKwiz has a single purpose and that is to create
                 stakeholder value..."
               </p>
-              <p className="text-sm text-[#272727]">
+              <p className="text-sm text-[#272727] font-medium">
                 -Venugopal B A<br />
                 CEO, SkillKwiz
               </p>
@@ -208,23 +221,46 @@ export default function AboutPage() {
       <section className="w-full bg-white py-12">
         <div className="max-w-7xl mx-auto px-6">
           <div className="relative">
-            <video
-              className="w-full h-auto rounded-lg"
-              controls
-              preload="none"
-              poster="/images/aboutpage/about_video.png"
-            >
-              <source
-                src="/images/aboutpage/about_video.mp4"
-                type="video/mp4"
+            {!videoError ? (
+              <>
+                <video
+                  ref={videoRef}
+                  className="w-full h-auto rounded-lg object-contain"
+                  controls
+                  playsInline
+                  preload="metadata"
+                  poster="/images/aboutpage/about_video_thumbnail.jpg"
+                  onPlay={() => setIsPlaying(true)}
+                  onPause={() => setIsPlaying(false)}
+                  onEnded={() => setIsPlaying(false)}
+                  onError={() => setVideoError(true)}
+                >
+                  <source
+                    src="/images/aboutpage/about_video.mp4"
+                    type="video/mp4"
+                  />
+                  Your browser does not support the video tag.
+                </video>
+                {!isPlaying && (
+                  <button
+                    type="button"
+                    onClick={handlePlayClick}
+                    aria-label="Play video"
+                    className="absolute inset-0 flex items-center justify-center bg-black/10 rounded-lg transition-all hover:bg-black/20"
+                  >
+                    <div className="w-20 h-20 bg-[#00418d] rounded-full flex items-center justify-center shadow-lg hover:bg-opacity-90 transition-all">
+                      <Play className="w-10 h-10 text-white ml-1" />
+                    </div>
+                  </button>
+                )}
+              </>
+            ) : (
+              <img
+                src="/images/aboutpage/about_video_thumbnail.jpg"
+                alt="SkillKwiz About Video"
+                className="w-full h-auto rounded-lg object-contain"
               />
-              Your browser does not support the video tag.
-            </video>
-            {/* <div className="absolute inset-0 flex items-center justify-center">
-              <div className="w-20 h-20 bg-[#00418d] rounded-full flex items-center justify-center cursor-pointer hover:bg-opacity-90 transition-all">
-                <Play className="w-10 h-10 text-white ml-1" />
-              </div>
-            </div> */}
+            )}
           </div>
         </div>
       </section>

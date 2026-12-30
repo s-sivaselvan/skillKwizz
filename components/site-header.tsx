@@ -15,33 +15,27 @@ export default function SiteHeader() {
   const pathname = usePathname();
 
   return (
-    <div className="w-full fixed top-0 left-0 z-50">
-      <nav className="flex flex-col w-full md:w-4/5 lg:w-3/5 xl:w-1/2 mx-auto bg-[#335f92] text-white rounded-b-3xl">
-        <div className="flex items-center px-4 py-2">
-          {/* Logo */}
+    <div className="w-full fixed top-0 left-0 z-50 bg-white/95 backdrop-blur-sm border-b border-gray-100 shadow-sm">
+      <nav className="flex flex-col w-full max-w-7xl mx-auto text-gray-800">
+        <div className="flex items-center justify-between px-4 sm:px-6 py-2">
+          {/* Mobile Logo */}
           <Link
             href="/"
-            className={`md:hidden relative group py-4 px-2 text-sm lg:text-base transition-all ${
-              pathname === "/" ? "text-yellow-400 font-semibold" : "text-white"
-            }`}
+            className="md:hidden relative group py-1 pl-0 pr-2 transition-all"
           >
-            <div className="relative flex items-center">
-              <div className="w-auto h-10 flex items-center justify-start">
-                <Image
-                  src="/images/logo.png"
-                  alt="SkillKwiz Logo"
-                  width={100}
-                  height={30}
-                  className="w-auto h-auto max-h-12 object-contain"
-                  style={{ maxWidth: "100%" }}
-                />
-              </div>
-            </div>
+            <Image
+              src="/images/newlogo.svg"
+              alt="SkillKwiz Logo"
+              width={180}
+              height={50}
+              priority
+              className="w-auto h-10 object-contain"
+            />
           </Link>
 
           {/* Mobile Menu Button */}
           <button
-            className="md:hidden text-white focus:outline-none z-20"
+            className="md:hidden text-gray-800 focus:outline-none z-20"
             onClick={toggleMenu}
             aria-label="Toggle menu"
           >
@@ -53,110 +47,108 @@ export default function SiteHeader() {
           </button>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex md:items-center md:justify-center md:flex-1">
+          <div className="hidden md:flex md:items-center md:justify-between md:w-full">
             <Link
               href="/"
-              className={`relative group py-4 px-2 text-sm lg:text-base md:px-4 transition-all ${
-                pathname === "/"
-                  ? "text-yellow-400 font-semibold"
-                  : "text-white"
-              }`}
+              className="relative group py-1 pl-0 pr-4 transition-all"
             >
-              <div className="relative flex items-center">
-                <div className="w-auto h-10 flex items-center justify-start">
-                  <Image
-                    src="/images/logo.png"
-                    alt="SkillKwiz Logo"
-                    width={100}
-                    height={30}
-                    className="w-auto h-auto max-h-12 object-contain"
-                    style={{ maxWidth: "100%" }}
-                  />
-                </div>
-              </div>
+              <Image
+                src="/images/newlogo.svg"
+                alt="SkillKwiz Logo"
+                width={180}
+                height={50}
+                priority
+                className="w-auto h-11 object-contain"
+              />
             </Link>
 
-            <Link
-              href="/"
-              className={`relative group py-4 px-2 text-sm md:px-4 lg:text-base transition-all ${
-                pathname === "/"
-                  ? "text-yellow-400 font-semibold"
-                  : "text-white"
-              }`}
-            >
-              <span>Home</span>
-              <span className="absolute left-0 bottom-0 w-full h-0.5 bg-gradient-to-r from-blue-600 to-yellow-400 transform scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100"></span>
-            </Link>
-            <Link
-              href="/about"
-              className={`relative group py-4 px-2 text-sm md:px-4 lg:text-base transition-all ${
-                pathname === "/about"
-                  ? "text-yellow-400 font-semibold"
-                  : "text-white"
-              }`}
-            >
-              <span>About Us</span>
-              <span className="absolute left-0 bottom-0 w-full h-0.5 bg-gradient-to-r from-blue-600 to-yellow-400 transform scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100"></span>
-            </Link>
-            <Link
-              href="/services"
-              className={`relative group py-4 px-2 text-sm md:px-4 lg:text-base transition-all ${
-                pathname === "/services"
-                  ? "text-yellow-400 font-semibold"
-                  : "text-white"
-              }`}
-            >
-              <span>Services</span>
-              <span className="absolute left-0 bottom-0 w-full h-0.5 bg-gradient-to-r from-blue-600 to-yellow-400 transform scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100"></span>
-            </Link>
-            <Link
-              href="/blog"
-              className={`relative group py-4 px-2 text-sm md:px-4 lg:text-base transition-all ${
-                pathname === "/blog"
-                  ? "text-yellow-400 font-semibold"
-                  : "text-white"
-              }`}
-            >
-              <span>Blog</span>
-              <span className="absolute left-0 bottom-0 w-full h-0.5 bg-gradient-to-r from-blue-600 to-yellow-400 transform scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100"></span>
-            </Link>
+            <div className="flex items-center gap-6 lg:gap-8">
+              <Link
+                href="/"
+                className={`relative group py-3 text-sm lg:text-base transition-all ${
+                  pathname === "/"
+                    ? "text-[#f73e5d] font-semibold"
+                    : "text-gray-700 hover:text-[#00418d]"
+                }`}
+              >
+                <span>Home</span>
+                <span className="absolute left-0 bottom-0 w-full h-0.5 bg-[#f73e5d] transform scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100"></span>
+              </Link>
+              <Link
+                href="/about"
+                className={`relative group py-3 text-sm lg:text-base transition-all ${
+                  pathname === "/about"
+                    ? "text-[#f73e5d] font-semibold"
+                    : "text-gray-700 hover:text-[#00418d]"
+                }`}
+              >
+                <span>About Us</span>
+                <span className="absolute left-0 bottom-0 w-full h-0.5 bg-[#f73e5d] transform scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100"></span>
+              </Link>
+              <Link
+                href="/services"
+                className={`relative group py-3 text-sm lg:text-base transition-all ${
+                  pathname === "/services"
+                    ? "text-[#f73e5d] font-semibold"
+                    : "text-gray-700 hover:text-[#00418d]"
+                }`}
+              >
+                <span>Services</span>
+                <span className="absolute left-0 bottom-0 w-full h-0.5 bg-[#f73e5d] transform scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100"></span>
+              </Link>
+              <Link
+                href="/blog"
+                className={`relative group py-3 text-sm lg:text-base transition-all ${
+                  pathname === "/blog"
+                    ? "text-[#f73e5d] font-semibold"
+                    : "text-gray-700 hover:text-[#00418d]"
+                }`}
+              >
+                <span>Blog</span>
+                <span className="absolute left-0 bottom-0 w-full h-0.5 bg-[#f73e5d] transform scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100"></span>
+              </Link>
+            </div>
           </div>
         </div>
 
         {/* Mobile Navigation */}
         {isMenuOpen && (
-          <div className="md:hidden flex flex-col items-center py-4 bg-[#335f92] rounded-b-3xl absolute top-0 left-0 w-full pt-16 shadow-lg transition-all duration-300 ease-in-out">
+          <div className="md:hidden flex flex-col items-center py-4 bg-white border-t border-gray-100 shadow-lg">
             <Link
               href="/"
-              className="text-white relative group py-3 text-lg w-full text-center"
+              className={`py-3 text-lg w-full text-center ${
+                pathname === "/" ? "text-[#f73e5d] font-semibold" : "text-gray-700"
+              }`}
               onClick={() => setIsMenuOpen(false)}
             >
-              <span>Home</span>
-              <span className="absolute left-1/4 right-1/4 bottom-0 w-1/2 h-0.5 bg-gradient-to-r from-blue-600 to-yellow-400 transform scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100"></span>
+              Home
             </Link>
             <Link
               href="/about"
-              className="text-white relative group py-3 text-lg w-full text-center"
+              className={`py-3 text-lg w-full text-center ${
+                pathname === "/about" ? "text-[#f73e5d] font-semibold" : "text-gray-700"
+              }`}
               onClick={() => setIsMenuOpen(false)}
             >
-              <span>About Us</span>
-              <span className="absolute left-1/4 right-1/4 bottom-0 w-1/2 h-0.5 bg-gradient-to-r from-blue-600 to-yellow-400 transform scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100"></span>
+              About Us
             </Link>
             <Link
               href="/services"
-              className="text-white relative group py-3 text-lg w-full text-center"
+              className={`py-3 text-lg w-full text-center ${
+                pathname === "/services" ? "text-[#f73e5d] font-semibold" : "text-gray-700"
+              }`}
               onClick={() => setIsMenuOpen(false)}
             >
-              <span>Services</span>
-              <span className="absolute left-1/4 right-1/4 bottom-0 w-1/2 h-0.5 bg-gradient-to-r from-blue-600 to-yellow-400 transform scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100"></span>
+              Services
             </Link>
             <Link
               href="/blog"
-              className="text-white relative group py-3 text-lg w-full text-center"
+              className={`py-3 text-lg w-full text-center ${
+                pathname === "/blog" ? "text-[#f73e5d] font-semibold" : "text-gray-700"
+              }`}
               onClick={() => setIsMenuOpen(false)}
             >
-              <span>Blog</span>
-              <span className="absolute left-1/4 right-1/4 bottom-0 w-1/2 h-0.5 bg-gradient-to-r from-blue-600 to-yellow-400 transform scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100"></span>
+              Blog
             </Link>
           </div>
         )}

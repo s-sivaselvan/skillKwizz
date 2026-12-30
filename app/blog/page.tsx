@@ -15,22 +15,28 @@ export default function BlogPage() {
       img: "/images/blogpage/1.png",
       title: "The Importance of Upskilling in Today's Job Market",
       subtitle: "Why Upskilling Matters in 2025",
+      pdf: "/pdfs/why-upskilling-matters-in-2025.pdf",
+      filename: "Why-Upskilling-Matters-in-2025.pdf",
     },
     {
       img: "/images/blogpage/2.png",
       title: "How Gamified Learning Enhances Skill Retention",
       subtitle: "The Psychology Behind Gamification",
+      pdf: "/pdfs/the-psychology-behind-gamification.pdf",
+      filename: "The-Psychology-Behind-Gamification.pdf",
     },
     {
       img: "/images/blogpage/3.png",
       title: "Soft Skills vs. Hard Skills: What Matters More?",
       subtitle: "The Difference Between Soft and Hard Skills",
+      pdf: "/pdfs/the-difference-between-soft-and-hard-skills.pdf",
+      filename: "The-Difference-Between-Soft-and-Hard-Skills.pdf",
     },
   ];
   return (
     <>
       {/* Hero Section */}
-      <section className="w-full bg-white py-12">
+      <section className="w-full bg-white pt-24 md:pt-28 pb-12">
         <div className="max-w-7xl mx-auto px-6">
           <div className="mb-16">
             <h2 className="text-3xl font-bold text-center mb-4">
@@ -67,9 +73,13 @@ export default function BlogPage() {
                     />
                   </div>
                   <h3 className="text-lg font-bold mb-1">{post.title}</h3>
-                  <p className="text-sm text-[#00418d] font-medium">
+                  <a
+                    href={post.pdf}
+                    download={post.filename}
+                    className="text-sm text-[#00418d] font-medium hover:underline inline-block"
+                  >
                     {post.subtitle}
-                  </p>
+                  </a>
                 </div>
               ))}
             </div>

@@ -1,12 +1,15 @@
+"use client";
+
 import Link from "next/link";
+import { motion } from "framer-motion";
 
 export default function WhyChooseSection() {
   return (
-    <section className="py-16 text-white relative overflow-hidden">
+    <section className="py-16 md:py-24 text-white relative overflow-x-clip">
       {/* Main container with blue background in the middle and white sides */}
-      <div className="absolute inset-0 flex">
+      <div className="absolute inset-0 flex pointer-events-none">
         {/* Middle section with blue backgrounds */}
-        <div className="w-[100%] relative">
+        <div className="w-full relative">
           {/* Top blue background */}
           <div className="absolute top-0 left-0 right-0 h-[40%]">
             <img
@@ -39,7 +42,7 @@ export default function WhyChooseSection() {
         </div>
       </div>
 
-      <div className="max-w-6xl mx-auto px-6 relative z-10">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
         <h2 className="text-3xl font-bold text-center mb-2">
           Why Choose{" "}
           <span className="text-white">
@@ -47,19 +50,23 @@ export default function WhyChooseSection() {
           </span>{" "}
           ?
         </h2>
-        <p className="text-center max-w-3xl mx-auto mb-12 text-sm">
+        <p className="text-center max-w-3xl mx-auto mb-12 text-sm sm:text-base">
           Discover our unique value propositions designed to enhance your
           recruitment strategy.
-          <br />
-          Experience the difference SkillKwiz can make in your organization.
+          <br className="hidden sm:inline" /> Experience the difference SkillKwiz
+          can make in your organization.
         </p>
 
-        {/* Card container with increased height to match image */}
-        <div className="flex flex-col md:flex-row justify-center items-center gap-4 mb-16 relative h-[450px] md:h-[400px]">
-          {/* Skill Library Card - Tilted Left */}
-          <div
-            className="bg-white rounded-lg p-6 text-black max-w-xs w-full md:w-64 md:h-[350px] transform md:absolute md:left-[calc(50%-280px)] md:top-4 hover:-translate-y-2 transition-transform duration-300 shadow-lg z-10"
-            style={{ transform: "rotate(-25deg)" }}
+        {/* Card container */}
+        <div className="flex flex-col md:flex-row justify-center items-center gap-6 md:gap-4 lg:gap-6 mb-16 relative py-4">
+          {/* Skill Library Card - Tilted Left on Desktop */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            whileHover={{ y: -8, rotate: 0, scale: 1.03, zIndex: 30 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.5, ease: "easeOut" }}
+            className="bg-white rounded-xl p-6 text-black w-full max-w-xs md:w-64 lg:w-72 md:min-h-[350px] md:-rotate-6 shadow-xl z-10 cursor-pointer"
           >
             <div className="flex justify-center mb-4">
               <div className="w-16 h-16 bg-[#c3dfff] rounded-full flex items-center justify-center overflow-hidden">
@@ -74,15 +81,22 @@ export default function WhyChooseSection() {
             <h3 className="text-[#00418d] text-xl font-bold text-center mb-3">
               Skill Library
             </h3>
-            <p className="text-gray-700 text-center text-sm">
+            <p className="text-gray-700 text-center text-sm leading-relaxed">
               Access our extensive library of skill assessments covering
               technical, professional, and soft skills for comprehensive
               candidate evaluation.
             </p>
-          </div>
+          </motion.div>
 
           {/* Secure Testing Card - Center */}
-          <div className="bg-white rounded-lg p-6 text-black max-w-xs w-full md:w-64 md:h-[350px] transform md:z-20 hover:-translate-y-2 transition-transform duration-300 shadow-lg md:absolute md:left-[calc(50%-130px)]">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            whileHover={{ y: -8, scale: 1.03, zIndex: 30 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.5, delay: 0.1, ease: "easeOut" }}
+            className="bg-white rounded-xl p-6 text-black w-full max-w-xs md:w-72 lg:w-80 md:min-h-[370px] shadow-2xl z-20 cursor-pointer"
+          >
             <div className="flex justify-center mb-4">
               <div className="w-16 h-16 bg-[#c3dfff] rounded-full flex items-center justify-center overflow-hidden">
                 <img
@@ -96,19 +110,23 @@ export default function WhyChooseSection() {
             <h3 className="text-[#00418d] text-xl font-bold text-center mb-3">
               Secure Testing
             </h3>
-            <p className="text-gray-700 text-center text-sm">
+            <p className="text-gray-700 text-center text-sm leading-relaxed">
               Our testing is done in secure content-aware environments.
               Candidates are authenticated through multiple identification
               layers including biometric verification such as facial
               recognition, security numbers, which are then periodically
               validated throughout the test.
             </p>
-          </div>
+          </motion.div>
 
-          {/* Flexible Pricing Card - Tilted Right */}
-          <div
-            className="bg-white rounded-lg p-6 text-black max-w-xs w-full md:w-64 md:h-[350px] transform md:absolute md:right-[calc(50%-280px)] md:top-4 hover:-translate-y-2 transition-transform duration-300 shadow-lg z-10"
-            style={{ transform: "rotate(25deg)" }}
+          {/* Flexible Pricing Card - Tilted Right on Desktop */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            whileHover={{ y: -8, rotate: 0, scale: 1.03, zIndex: 30 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.5, delay: 0.2, ease: "easeOut" }}
+            className="bg-white rounded-xl p-6 text-black w-full max-w-xs md:w-64 lg:w-72 md:min-h-[350px] md:rotate-6 shadow-xl z-10 cursor-pointer"
           >
             <div className="flex justify-center mb-4">
               <div className="w-16 h-16 bg-[#c3dfff] rounded-full flex items-center justify-center overflow-hidden">
@@ -123,20 +141,20 @@ export default function WhyChooseSection() {
             <h3 className="text-[#00418d] text-xl font-bold text-center mb-3">
               Flexible Pricing
             </h3>
-            <p className="text-gray-700 text-center text-sm">
+            <p className="text-gray-700 text-center text-sm leading-relaxed">
               Our pricing model is designed to scale with your needs. Pay only
               for what you use with our credit-based system. Larger
               organizations can benefit from our Enterprise plan with unlimited
               testing and custom features.
             </p>
-          </div>
+          </motion.div>
         </div>
 
-        <div className="text-center mt-32 md:mt-24 relative z-20">
+        <div className="text-center mt-12 md:mt-16 relative z-20">
           <h3 className="text-2xl font-bold mb-4">
             Join the Talent Revolution
           </h3>
-          <p className="max-w-2xl mx-auto mb-8 text-sm">
+          <p className="max-w-2xl mx-auto mb-8 text-sm sm:text-base">
             Take the first step towards transforming your hiring process. Make
             selections in line with our tried and tested platform.
           </p>

@@ -238,9 +238,13 @@ export default function EmployerCandidateList() {
                     </div>
                   </div>
                 </div>
-                <button className="bg-[#00bcd4] text-white px-4 py-2 rounded-lg hover:bg-[#00a5bb]">
+                <a
+                  href="/pdfs/K_Pradeep_Kishor_Assessment_Report.pdf"
+                  download={`${candidate.name.replace(/[^a-zA-Z0-9]+/g, "_")}_Assessment_Report.pdf`}
+                  className="bg-[#00bcd4] text-white px-4 py-2 rounded-lg hover:bg-[#00a5bb] inline-block text-center"
+                >
                   View Report
-                </button>
+                </a>
               </div>
             </div>
           ))}

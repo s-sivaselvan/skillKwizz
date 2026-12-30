@@ -1,0 +1,68 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 787 >>
+stream
+BT
+/F1 18 Tf
+50 750 Td
+(SkillKwiz - Candidate Assessment Report) Tj
+/F1 12 Tf
+0 -30 Td
+(Candidate Name: K. Pradeep Kishor) Tj
+0 -18 Td
+(Organization: SkillKwizz) Tj
+0 -18 Td
+(Location: Bangalore) Tj
+0 -18 Td
+(Assessed Skills: C#, Java, SQL) Tj
+0 -18 Td
+(Percentile Score: 85th Percentile) Tj
+0 -18 Td
+() Tj
+0 -18 Td
+(Performance Summary:) Tj
+0 -18 Td
+(Demonstrated strong proficiency in C# and Java object-oriented) Tj
+0 -18 Td
+(design, as well as efficient SQL querying and database modeling.) Tj
+0 -18 Td
+(Scored in the top 15% of candidates in the secure center) Tj
+0 -18 Td
+(assessment.) Tj
+0 -18 Td
+() Tj
+0 -18 Td
+(Recommendations:) Tj
+0 -18 Td
+(Recommended for Backend / Full-Stack Engineering roles.) Tj
+0 -18 Td
+(Proceed to final technical culture-fit discussion.) Tj
+0 -18 Td
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000001079 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1149
+%%EOF
